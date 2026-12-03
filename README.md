@@ -123,6 +123,7 @@ session, then link it into the other configuration directories yourself:
 
 ```sh
 CLAUDE_CONFIG_DIR="$HOME/.claude" npx skills add nanaism/yomiyasu -g -a claude-code codex
+mkdir -p ~/.claude-personal/skills ~/.claude-work/skills
 ln -s ~/.agents/skills/yomiyasu ~/.claude-personal/skills/yomiyasu
 ln -s ~/.agents/skills/yomiyasu ~/.claude-work/skills/yomiyasu
 ```
