@@ -29,6 +29,7 @@ Open a new login shell after applying the configuration.
   mise is installed separately.
 - `[dotfiles]` copies Git and zsh configuration files and links Claude Code,
   Codex, and GitHub Copilot instructions to the shared source in this repository.
+  It also links the shared agent skills described in [Agent skills](#agent-skills).
 - Line entries load the zsh configuration without replacing other startup-file
   contents or adding duplicate source lines.
 - `[bootstrap.mise_shell_activate]` configures mise shims in `~/.zprofile` and
@@ -98,6 +99,34 @@ Existing settings, including the Git identity in `config/git/config`, remain
 shared. Changing environments does not uninstall packages installed previously.
 It also does not remove previously applied shell settings. The personal setup
 points `SSH_AUTH_SOCK` at 1Password; enable its SSH Agent in the app settings.
+
+## Agent skills
+
+Skills in `config/ai/skills/` are shared by Claude Code and Codex. Bootstrap
+links each skill directory into `~/.codex/skills` and `~/.claude/skills`. Claude
+Code reads personal skills only from its active configuration directory, so
+bootstrap also links them into `~/.claude-personal/skills` and
+`~/.claude-work/skills`, the `CLAUDE_CONFIG_DIR` directories used for the
+personal and work accounts.
+
+- `explain` (`/explain` in Claude Code, `$explain` in Codex) explains the topic
+  just discussed in more detail as an HTML page with many diagrams and tables.
+  It adds the background and, when there is a decision to make, a
+  recommendation. Pass a topic or viewpoint to narrow it down.
+
+`explain` polishes its prose with the [yomiyasu](https://github.com/nanaism/yomiyasu)
+skill, which bootstrap does not install. The [skills](https://github.com/vercel-labs/skills)
+CLI installs it into `~/.agents/skills`, which Codex reads, and links it into the
+`skills` directory under `CLAUDE_CONFIG_DIR` (`~/.claude` when unset). Set
+`CLAUDE_CONFIG_DIR` explicitly in case the shell inherited one from a Claude Code
+session, then link it into the other configuration directories yourself:
+
+```sh
+CLAUDE_CONFIG_DIR="$HOME/.claude" npx skills add nanaism/yomiyasu -g -a claude-code codex
+mkdir -p ~/.claude-personal/skills ~/.claude-work/skills
+ln -s ~/.agents/skills/yomiyasu ~/.claude-personal/skills/yomiyasu
+ln -s ~/.agents/skills/yomiyasu ~/.claude-work/skills/yomiyasu
+```
 
 ## Karabiner-Elements
 

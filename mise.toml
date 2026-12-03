@@ -35,6 +35,13 @@ run = "/usr/bin/ruby scripts/enable-karabiner-rule.rb"
 "~/.codex/AGENTS.md" = { source = "config/ai/agent-instructions.md", mode = "symlink" }
 "~/.claude/CLAUDE.md" = { source = "config/ai/agent-instructions.md", mode = "symlink" }
 "~/.copilot/copilot-instructions.md" = { source = "config/ai/agent-instructions.md", mode = "symlink" }
+# Claude Code reads personal skills only from its active config directory, so
+# also link into the CLAUDE_CONFIG_DIR directories used for the personal and
+# work accounts.
+"~/.claude/skills/explain" = { source = "config/ai/skills/explain", mode = "symlink" }
+"~/.claude-personal/skills/explain" = { source = "config/ai/skills/explain", mode = "symlink" }
+"~/.claude-work/skills/explain" = { source = "config/ai/skills/explain", mode = "symlink" }
+"~/.codex/skills/explain" = { source = "config/ai/skills/explain", mode = "symlink" }
 "~/.config/zsh/aliases.zsh" = { source = "config/zsh/aliases.zsh", mode = "copy" }
 "~/.config/zsh/peco.zsh" = { source = "config/zsh/peco.zsh", mode = "copy" }
 "~/.config/zsh/homebrew.zsh" = { source = "config/zsh/homebrew.zsh", mode = "copy" }
