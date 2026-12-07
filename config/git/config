@@ -19,7 +19,6 @@
 [user]
 	name = Shinichi Maeshima
 	email = netwillnet@gmail.com
-  signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF1mfzXdypgDC+TYgwEhtqc4NE48QCFqUYYAgWwjjQYW
 [pull]
 	ff = only
 [core]
@@ -32,9 +31,6 @@
 [gpg]
   format = ssh
 
-[gpg "ssh"]
-  program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
-
 [commit]
 	gpgsign = true
 [filter "lfs"]
@@ -42,3 +38,7 @@
 	process = git-lfs filter-process
 	required = true
 	clean = git-lfs clean -- %f
+; The signing key and program differ per Mac, so keep them in this unmanaged
+; file. Bootstrap overwrites ~/.gitconfig, but never this include.
+[include]
+	path = ~/.config/git/config.local
