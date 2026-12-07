@@ -100,6 +100,32 @@ shared. Changing environments does not uninstall packages installed previously.
 It also does not remove previously applied shell settings. The personal setup
 points `SSH_AUTH_SOCK` at 1Password; enable its SSH Agent in the app settings.
 
+## Git commit signing
+
+`config/git/config` requires SSH-signed commits but does not name a signing key,
+because each Mac signs with a different key. Put the key in
+`~/.config/git/config.local`, which `~/.gitconfig` includes. Bootstrap does not
+manage this file, so reapplying the dotfiles keeps it. Until it exists, commits
+fail because no signing key is set.
+
+To sign with a key file on the Mac:
+
+```ini
+[user]
+	signingkey = ~/.ssh/agent-signing-key
+```
+
+To sign with a key stored in 1Password:
+
+```ini
+[user]
+	signingkey = ssh-ed25519 AAAA...
+[gpg "ssh"]
+	program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
+```
+
+Register the public key as a signing key on GitHub for commits to show as verified.
+
 ## Agent skills
 
 Skills in `config/ai/skills/` are shared by Claude Code and Codex. Bootstrap
